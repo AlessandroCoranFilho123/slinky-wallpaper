@@ -1,5 +1,5 @@
 #requires -Version 5.1
-# Remove o autostart e encerra o horizon-clock.
+# Remove o autostart e encerra o Slinky Wallpaper.
 #
 #   .\uninstall.ps1              -> remove autostart e encerra
 #   .\uninstall.ps1 -RemoveFiles -> também apaga %LOCALAPPDATA%\SlinkyWallpaper
@@ -9,33 +9,37 @@ param(
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $installDir   = Join-Path $env:LOCALAPPDATA 'SlinkyWallpaper'
-$installedExe = Join-Path $installDir 'horizon-clock.exe'
-$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$installedExe = Join-Path $installDir 'SlinkyWallpaper.exe'
+$run          = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$approved     = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
 
-if ($null -ne (Get-ItemProperty -Path $run -Name 'horizon-clock' -ErrorAction SilentlyContinue)) {
-    Remove-ItemProperty -Path $run -Name 'horizon-clock'
-    "Autostart removido (HKCU\...\Run\horizon-clock)"
-}
-$approved = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
-if ($null -ne (Get-ItemProperty -Path $approved -Name 'horizon-clock' -ErrorAction SilentlyContinue)) {
-    Remove-ItemProperty -Path $approved -Name 'horizon-clock'
+# Remove o autostart atual e o do nome antigo (horizon-clock), se existirem.
+foreach ($name in @('SlinkyWallpaper', 'horizon-clock')) {
+    foreach ($key in @($run, $approved)) {
+        if ($null -ne (Get-ItemProperty -Path $key -Name $name -ErrorAction SilentlyContinue)) {
+            Remove-ItemProperty -Path $key -Name $name
+            "Autostart removido: $name"
+        }
+    }
 }
 
-$quitExe = if (Test-Path $installedExe) { $installedExe } else { Join-Path $here 'horizon-clock.exe' }
-if (Get-Process horizon-clock -ErrorAction SilentlyContinue) {
-    if (Test-Path $quitExe) {
+$quitExe = if (Test-Path $installedExe) { $installedExe } else { Join-Path $here 'SlinkyWallpaper.exe' }
+$any = $false
+foreach ($proc in @('SlinkyWallpaper', 'horizon-clock')) {
+    if (-not (Get-Process $proc -ErrorAction SilentlyContinue)) { continue }
+    $any = $true
+    if ($proc -eq 'SlinkyWallpaper' -and (Test-Path $quitExe)) {
         & $quitExe --quit | Out-Null
         Start-Sleep -Milliseconds 500
     }
-    if (Get-Process horizon-clock -ErrorAction SilentlyContinue) {
-        Stop-Process -Name horizon-clock -Force
-        "Processo encerrado à força."
+    if (Get-Process $proc -ErrorAction SilentlyContinue) {
+        Stop-Process -Name $proc -Force
+        "Processo $proc encerrado à força."
     } else {
-        "Processo encerrado."
+        "Processo $proc encerrado."
     }
-} else {
-    "Processo não está em execução."
 }
+if (-not $any) { "Processo não está em execução." }
 
 if ($RemoveFiles) {
     if (Test-Path $installDir) {

@@ -1,11 +1,11 @@
 #requires -Version 5.1
-# Builds horizon-clock.exe with MinGW-w64 gcc.
+# Builds SlinkyWallpaper.exe with MinGW-w64 gcc.
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $src  = Join-Path $here 'src\clock_wallpaper.c'
 $rc   = Join-Path $here 'src\app.rc'
 $res  = Join-Path $env:TEMP 'slinkywallpaper-app.res'
-$out  = Join-Path $here 'horizon-clock.exe'
+$out  = Join-Path $here 'SlinkyWallpaper.exe'
 
 function Find-Gcc {
     $cmd = Get-Command gcc.exe -ErrorAction SilentlyContinue

@@ -1,5 +1,5 @@
 /*
- * horizon-clock.exe - SlinkyWallpaper's Horizon Clock
+ * SlinkyWallpaper.exe - Slinky Wallpaper
  * ---------------------------------------------------------------------------
  * Native, single-purpose renderer for the Horizon Clock wallpaper: plain
  * Win32 GDI drawing embedded behind desktop icons (WorkerW/Progman).
@@ -47,9 +47,9 @@
 /* Constants                                                                  */
 /* ------------------------------------------------------------------------- */
 
-#define WALLPAPER_CLASS   L"MinimalHorizonClockWallpaper"
-#define MSG_CLASS         L"MinimalHorizonClockHost"
-#define MUTEX_NAME        L"Local\\MinimalHorizonClockWallpaper.SingleInstance"
+#define WALLPAPER_CLASS   L"SlinkyWallpaperDesktop"
+#define MSG_CLASS         L"SlinkyWallpaperHost"
+#define MUTEX_NAME        L"Local\\SlinkyWallpaper.SingleInstance"
 
 #define GLOW_TAB_MAX      4096         /* max radial profile entries (device px) */
 #define MAX_MONITORS      8
@@ -962,7 +962,7 @@ static int create_monitor_window(MonitorWin *m, const MonDesc *d) {
     if (g_raisedMode) ex |= WS_EX_LAYERED;
     DWORD style = WS_POPUP | WS_CLIPCHILDREN | WS_CLIPSIBLINGS | WS_VISIBLE;
 
-    HWND hwnd = CreateWindowExW(ex, WALLPAPER_CLASS, L"Minimal Horizon Clock", style,
+    HWND hwnd = CreateWindowExW(ex, WALLPAPER_CLASS, L"Slinky Wallpaper", style,
                                 d->rc.left, d->rc.top, w, h, NULL, NULL, g_hinst, NULL);
     if (!hwnd) return 0;
 
@@ -1423,7 +1423,7 @@ int WINAPI WinMain(HINSTANCE hinst, HINSTANCE prev, LPSTR cmd, int show) {
 
     /* Hidden top-level (not message-only) window so Explorer broadcasts
      * (TaskbarCreated, WM_DISPLAYCHANGE, WM_SETTINGCHANGE) reach us. */
-    g_msgWnd = CreateWindowExW(0, MSG_CLASS, L"Minimal Horizon Clock Host",
+    g_msgWnd = CreateWindowExW(0, MSG_CLASS, L"Slinky Wallpaper Host",
                                WS_OVERLAPPED, 0, 0, 0, 0, NULL, NULL, hinst, NULL);
     if (!g_msgWnd) {
         return 3;

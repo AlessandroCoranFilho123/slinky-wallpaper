@@ -119,7 +119,7 @@ h2 { font-size:clamp(43px, 5vw, 70px); margin-bottom:26px; }
 .footer-right { display:flex; align-items:center; gap:16px; }
 .footer-right .github-link { width:32px; height:32px; }
 
-/* Tema escuro: paleta do próprio Horizon Clock (#090d14, branco frio) */
+/* Tema escuro: paleta do próprio Slinky Wallpaper (#090d14, branco frio) */
 body.dark { --ink:#f8fafc; --muted:#9aa4b2; --paper:#090d14; --surface:#141b26; --line:#29323f; --dark:#141b26; }
 .dark .button-quiet { color:#f8fafc; }
 .dark .site-footer .brand { color:#f8fafc; }

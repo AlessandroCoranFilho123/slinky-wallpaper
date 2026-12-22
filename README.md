@@ -1,12 +1,12 @@
-# SlinkyWallpaper
+# Slinky Wallpaper
 
 Wallpapers nativos, leves e sem navegador para o desktop do Windows.
 
 <p align="center">
-  <a href="https://slinky-wallpaper-site.vercel.app/"><img src="https://img.shields.io/badge/SITE-4f7dff?style=for-the-badge&amp;labelColor=090d14" alt="Site do SlinkyWallpaper"></a>
+  <a href="https://slinky-wallpaper-site.vercel.app/"><img src="https://img.shields.io/badge/SITE-4f7dff?style=for-the-badge&amp;labelColor=090d14" alt="Site do Slinky Wallpaper"></a>
 </p>
 
-## Horizon Clock
+## O relógio Horizon Clock
 
 ![Horizon Clock no segundo monitor, sem apps abertos](assets/screenshot.png)
 
@@ -67,7 +67,7 @@ substitui a instalação após conferir `gcc.exe` e `windres.exe`. Se a extraç�
 falhar (antivírus ou espaço em disco), apague `%TEMP%\winlibs-mingw64.zip` e
 rode de novo.
 
-Gera `horizon-clock.exe` na raiz do projeto, com o ícone de `assets/app.ico`
+Gera `SlinkyWallpaper.exe` na raiz do projeto, com o ícone de `assets/app.ico`
 embutido via `windres` (`src/app.rc`).
 
 ## Instalar / desinstalar
@@ -78,7 +78,7 @@ embutido via `windres` (`src/app.rc`).
 ```
 
 Depois de instalado, o projeto pode ser movido ou apagado: o Windows inicia o
-`horizon-clock.exe` a partir de `%LOCALAPPDATA%\SlinkyWallpaper`. Para
+`SlinkyWallpaper.exe` a partir de `%LOCALAPPDATA%\SlinkyWallpaper`. Para
 atualizar, rode `build.ps1` e `install.ps1` de novo. O `clock.ini` já existente
 na pasta instalada é preservado; apague-o antes de reinstalar se quiser voltar
 ao padrão.
@@ -98,11 +98,11 @@ trim = 1                 ; trim do working set após cada pintura
 ## Diagnóstico
 
 ```powershell
-.\horizon-clock.exe --dump "$env:TEMP\clock.txt"          # texto e data formatados
-.\horizon-clock.exe --render "$env:TEMP\c.bmp" 1600 900   # frame do wallpaper
-.\horizon-clock.exe --debug-dup-monitors                  # simula um 2o monitor
-.\horizon-clock.exe --log "$env:TEMP\clock.log"           # log de ticks/pintura
-.\horizon-clock.exe --quit                               # encerra a instância
+.\SlinkyWallpaper.exe --dump "$env:TEMP\clock.txt"          # texto e data formatados
+.\SlinkyWallpaper.exe --render "$env:TEMP\c.bmp" 1600 900   # frame do wallpaper
+.\SlinkyWallpaper.exe --debug-dup-monitors                  # simula um 2o monitor
+.\SlinkyWallpaper.exe --log "$env:TEMP\clock.log"           # log de ticks/pintura
+.\SlinkyWallpaper.exe --quit                               # encerra a instância
 ```
 
 ## Estrutura
@@ -116,7 +116,7 @@ src/clock_wallpaper.c   aplicativo completo (Win32/GDI)
 clock.ini               configuração do wallpaper
 setup.ps1               baixa/instala MinGW-w64 em %LOCALAPPDATA% (SHA256)
 build.ps1               compila com MinGW-w64
-site/                   landing page do projeto (Horizon Clock)
+site/                   landing page do projeto (Slinky Wallpaper)
 install.ps1             instala em %LOCALAPPDATA%, autostart + início
 uninstall.ps1           remove autostart + encerra
 LICENSE                 licença MIT
