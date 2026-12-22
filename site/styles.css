@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-:root { --ink:#1f2020; --muted:#686868; --paper:#f5f5f5; --surface:#ebebeb; --line:#dcdcdc; --accent:#c8401f; --dark:#242722; --dark-2:#30342d; --radius:24px; }
+:root { --ink:#1f2020; --muted:#686868; --paper:#f5f5f5; --surface:#ebebeb; --line:#dcdcdc; --accent:#c8401f; --dark:#10161f; --dark-2:#1a2230; --radius:24px; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--paper); color:var(--ink); font-family:'DM Sans', sans-serif; }
@@ -35,12 +35,12 @@ h2 { font-size:clamp(43px, 5vw, 70px); margin-bottom:26px; }
 .microcopy { color:var(--muted); font:11px 'DM Mono', monospace; }
 
 /* Prévia do relógio */
-.clock-window { overflow:hidden; border:1px solid #52564d; border-radius:18px; background:#090d14; color:#f8fafc; box-shadow:0 26px 70px #20251c22; transform:rotate(1.4deg); }
+.clock-window { overflow:hidden; border:1px solid #3a4048; border-radius:18px; background:#090d14; color:#f8fafc; box-shadow:0 26px 70px #05070a26; transform:rotate(1.4deg); }
 .window-topbar { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid #3a4048; color:#c9cfd6; font:12px 'DM Mono', monospace; }
 .window-brand { display:flex; align-items:center; gap:8px; opacity:.85; }
 .window-brand img { width:18px; height:18px; border-radius:4px; }
 .window-controls { display:flex; gap:6px; }
-.window-controls span { width:8px; height:8px; border:1px solid #a3a89a; border-radius:50%; opacity:.55; }
+.window-controls span { width:8px; height:8px; border:1px solid #8a94a3; border-radius:50%; opacity:.55; }
 .clock-body { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; min-height:340px; padding:38px 30px; overflow:hidden; }
 .clock-body::before { content:""; position:absolute; width:64%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle, rgba(59,130,246,.7), rgba(59,130,246,0) 70%); filter:blur(60px); opacity:.28; }
 .clock-time { position:relative; margin:0; font-weight:300; font-size:clamp(56px, 9vw, 92px); line-height:1; letter-spacing:.06em; }
@@ -52,9 +52,9 @@ h2 { font-size:clamp(43px, 5vw, 70px); margin-bottom:26px; }
 .section-intro { margin-bottom:50px; }
 .section-intro h2 { margin:0; }
 .feature-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:start; }
-.feature-spotlight { min-height:320px; padding:34px; border-radius:var(--radius); background:var(--dark); color:#eef0e8; display:flex; flex-direction:column; gap:14px; }
+.feature-spotlight { min-height:320px; padding:34px; border-radius:var(--radius); background:var(--dark); color:#f8fafc; display:flex; flex-direction:column; gap:14px; }
 .feature-spotlight h3 { margin:0; letter-spacing:-.035em; font-size:20px; }
-.feature-spotlight p { margin:0; color:#aab1a4; line-height:1.6; font-size:14px; max-width:52ch; }
+.feature-spotlight p { margin:0; color:#9aa4b2; line-height:1.6; font-size:14px; max-width:52ch; }
 .feature-list { border-top:1px solid var(--line); }
 .feature-item { padding:26px 0; border-bottom:1px solid var(--line); }
 .feature-item h3 { margin:0 0 10px; letter-spacing:-.035em; font-size:20px; }
@@ -84,13 +84,13 @@ h2 { font-size:clamp(43px, 5vw, 70px); margin-bottom:26px; }
 .mini-ini code { font:inherit; }
 
 /* Faixa escura: no desktop */
-.theme-section { background:var(--dark); color:#f0f0e8; padding:120px 0; overflow-x:clip; }
+.theme-section { background:var(--dark); color:#f8fafc; padding:120px 0; overflow-x:clip; }
 .theme-layout { display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:center; }
-.theme-copy { max-width:420px; color:#aab1a4; line-height:1.7; }
-.text-link { display:inline-flex; gap:18px; color:#f0f0e8; border-bottom:1px solid #73796f; padding-bottom:8px; font-size:14px; }
-.shot-frame { margin:0; transform:rotate(-1.4deg); border:1px solid #52564d; border-radius:18px; overflow:hidden; background:#1b1e19; box-shadow:0 26px 70px #0004; }
+.theme-copy { max-width:420px; color:#9aa4b2; line-height:1.7; }
+.text-link { display:inline-flex; gap:18px; color:#f8fafc; border-bottom:1px solid #5c6878; padding-bottom:8px; font-size:14px; }
+.shot-frame { margin:0; transform:rotate(-1.4deg); border:1px solid #3a4048; border-radius:18px; overflow:hidden; background:#0d121b; box-shadow:0 26px 70px #0004; }
 .shot-frame img { display:block; width:100%; height:auto; }
-.shot-frame figcaption { padding:12px 16px; border-top:1px solid #3a4048; color:#a8ada1; font:11px 'DM Mono', monospace; }
+.shot-frame figcaption { padding:12px 16px; border-top:1px solid #3a4048; color:#9aa4b2; font:11px 'DM Mono', monospace; }
 
 /* Stack */
 .stack-section { padding:110px 0 30px; }
@@ -108,7 +108,7 @@ h2 { font-size:clamp(43px, 5vw, 70px); margin-bottom:26px; }
 .download-card h2 { margin-bottom:0; }
 .download-actions { text-align:right; }
 .download-actions p { max-width:430px; margin:13px 0 0; color:var(--muted); font:11px 'DM Mono', monospace; }
-.install-code { display:inline-block; margin:0; padding:16px 20px; border-radius:12px; background:var(--dark); color:#eef0e8; font:12px/1.8 'DM Mono', monospace; text-align:left; }
+.install-code { display:inline-block; margin:0; padding:16px 20px; border-radius:12px; background:var(--dark); color:#f8fafc; font:12px/1.8 'DM Mono', monospace; text-align:left; }
 .install-code code { font:inherit; }
 
 /* Rodapé */
@@ -119,10 +119,10 @@ h2 { font-size:clamp(43px, 5vw, 70px); margin-bottom:26px; }
 .footer-right { display:flex; align-items:center; gap:16px; }
 .footer-right .github-link { width:32px; height:32px; }
 
-/* Tema escuro */
-body.dark { --ink:#edf0e8; --muted:#aab1a4; --paper:#242722; --surface:#30342d; --line:#454b42; }
-.dark .button-quiet { color:#edf0e8; }
-.dark .site-footer .brand { color:#edf0e8; }
+/* Tema escuro: paleta do próprio Horizon Clock (#090d14, branco frio) */
+body.dark { --ink:#f8fafc; --muted:#9aa4b2; --paper:#090d14; --surface:#141b26; --line:#29323f; --dark:#141b26; }
+.dark .button-quiet { color:#f8fafc; }
+.dark .site-footer .brand { color:#f8fafc; }
 
 @media (max-width:850px) {
   .section-shell,.site-header { width:min(100% - 36px, 620px); }
