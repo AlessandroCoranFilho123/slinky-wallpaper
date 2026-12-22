@@ -41,7 +41,7 @@ Máquina de teste: Windows 10 Pro 19045, Ryzen 7 5700X, 2 monitores
 | Working set | ~0,2-1,3 MB conforme páginas residentes (após trim: ~220 KB) |
 | Working set privado | ~100 KB |
 | Commit privado | ~1,7 MB |
-| Executável | ~41 KB |
+| Executável | ~64 KB (com ícone embutido) |
 
 Medido com `Get-Process CPU/WorkingSet64` e
 `Win32_PerfFormattedData_PerfProc_Process`. O commit privado é maior que o
@@ -57,7 +57,8 @@ Requer MinGW-w64 (ex.: `winget install BrechtSanders.WinLibs.POSIX.UCRT`).
 .\build.ps1
 ```
 
-Gera `horizon-clock.exe` na raiz do projeto.
+Gera `horizon-clock.exe` na raiz do projeto, com o ícone de `assets/app.ico`
+embutido via `windres` (`src/app.rc`).
 
 ## Instalar / desinstalar
 
@@ -97,8 +98,10 @@ trim = 1                 ; trim do working set após cada pintura
 ## Estrutura
 
 ```
+assets/app.ico          ícone embutido no executável
 assets/logo.svg         logo do projeto
 assets/screenshot.png   Horizon Clock no segundo monitor
+src/app.rc              recurso do ícone
 src/clock_wallpaper.c   aplicativo completo (Win32/GDI)
 clock.ini               configuração do wallpaper
 build.ps1               compila com MinGW-w64

@@ -3,6 +3,8 @@
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $src  = Join-Path $here 'src\clock_wallpaper.c'
+$rc   = Join-Path $here 'src\app.rc'
+$res  = Join-Path $env:TEMP 'slinkywallpaper-app.res'
 $out  = Join-Path $here 'horizon-clock.exe'
 
 function Find-Gcc {
@@ -24,6 +26,17 @@ function Find-Gcc {
 }
 
 $gcc = Find-Gcc
+
+# Compila o ícone (src/app.rc -> app.ico) para um .res temporário.
+$windres = Join-Path (Split-Path $gcc) 'windres.exe'
+if (-not (Test-Path $windres)) {
+    $cmd = Get-Command windres.exe -ErrorAction SilentlyContinue
+    if (-not $cmd) { throw 'windres.exe not found (MinGW-w64 binutils).' }
+    $windres = $cmd.Source
+}
+& $windres --include-dir (Join-Path $here 'assets') -i $rc -O coff -o $res
+if ($LASTEXITCODE -ne 0) { throw "windres failed with exit code $LASTEXITCODE" }
+
 $argsList = @(
     '-mwindows', '-Os', '-s', '-std=c11',
     '-DUNICODE', '-D_UNICODE',
@@ -31,7 +44,7 @@ $argsList = @(
     '-Wl,--gc-sections', '-Wl,--nxcompat', '-Wl,--dynamicbase',
     '-static-libgcc',
     '-Wall', '-Wextra',
-    '-o', $out, $src,
+    '-o', $out, $src, $res,
     '-lmsimg32', '-lgdi32', '-luser32', '-lshell32', '-lkernel32'
 )
 & $gcc @argsList
