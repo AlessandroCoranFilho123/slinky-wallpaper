@@ -3,80 +3,171 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Slinky Finance e Slinky Notes: dois apps nativos e leves para Windows. Finanças pessoais com dados locais e um editor de texto com abas.">
-    <meta name="theme-color" content="#090d14">
-    <title>Slinky Finance e Slinky Notes — apps nativos para Windows</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%237aa2ff' stroke-width='8'/></svg>">
+    <meta name="description" content="Horizon Clock: um wallpaper nativo para Windows que desenha a hora e a data atrás dos ícones, com um processo de ~1 MB, sem navegador embutido.">
+    <title>SlinkyWallpaper — Horizon Clock: hora e data no desktop</title>
+    <link rel="icon" href="assets/app.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div class="glow" aria-hidden="true"></div>
-
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Slinky, início">Slinky</a>
+      <a class="brand" href="#top" aria-label="SlinkyWallpaper, início">
+        <img src="assets/logo.svg" alt="">
+        <span>SlinkyWallpaper</span>
+      </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#finance">Finance</a>
-        <a href="#notes">Notes</a>
-        <a href="https://github.com/AlessandroCoranFilho123" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#desktop">No desktop</a>
+        <a href="#stack">Stack</a>
+        <a href="#instalar">Instalar</a>
       </nav>
+      <a class="github-link" href="https://github.com/AlessandroCoranFilho123/slinky-wallpaper" target="_blank" rel="noopener noreferrer" aria-label="GitHub do projeto SlinkyWallpaper" title="GitHub do projeto">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false">
+        <span aria-hidden="true">☼</span>
+        <span class="toggle-label">Tema</span>
+      </button>
     </header>
 
     <main id="top">
-      <section class="hero">
-        <p class="eyebrow">Apps nativos para Windows</p>
-        <h1>Finanças e notas,<br>sem ruído.</h1>
-        <p class="hero-text">Dois aplicativos leves, feitos para abrir rápido e ficar fora do caminho: um para organizar o seu dinheiro, outro para escrever e editar texto.</p>
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <h1>Hora e data,<br>sem distração.</h1>
+          <p class="hero-text">Horizon Clock desenha a hora e a data direto no seu wallpaper, atrás dos ícones do desktop. Sem navegador embutido, sem janela na barra de tarefas, sem nuvem.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/AlessandroCoranFilho123/slinky-wallpaper" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+            <a class="button button-quiet" href="#instalar">Como instalar</a>
+          </div>
+          <p class="microcopy">Windows 10/11 · código aberto · MIT</p>
+        </div>
+        <div class="clock-window" aria-label="Prévia visual do Horizon Clock">
+          <div class="window-topbar">
+            <div class="window-brand"><img src="assets/logo.svg" alt=""> Horizon Clock</div>
+            <div class="window-controls"><span></span><span></span><span></span></div>
+          </div>
+          <div class="clock-body">
+            <p class="clock-time">21:42</p>
+            <p class="clock-date">terça-feira, 22 de dezembro</p>
+          </div>
+          <div class="window-status"><span>1600×900 · 100% DPI</span><span>0,03 s/min · ~220 KB</span></div>
+        </div>
       </section>
 
-      <section class="apps" aria-label="Aplicativos">
-        <article class="app-card app-card--finance" id="finance">
-          <header class="app-head">
-            <img class="app-logo" src="assets/finance.png" alt="" width="44" height="44">
-            <div>
-              <p class="app-kicker">Finanças pessoais</p>
-              <h2>Slinky Finance</h2>
+      <section id="recursos" class="section-shell feature-section">
+        <div class="section-intro">
+          <h2>Feito para não atrapalhar.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-spotlight">
+            <h3>No fundo do desktop</h3>
+            <p>A janela é reparentada atrás dos ícones: no WorkerW clássico (Windows 10/11) ou no Progman atrás do SHELLDLL_DefView no Windows 11 24H2+. Sem ativação, mouse-transparente.</p>
+            <div class="mini-desktop" aria-hidden="true">
+              <div class="md-clock"><b>21:42</b><i>segunda, 21 de dezembro</i></div>
+              <div class="mini-icons"><span></span><span></span><span></span><span></span></div>
             </div>
-          </header>
-          <p class="app-text">Controle financeiro pessoal para Windows: transações, carteiras, cartão de crédito com parcelas, metas e empréstimos, com dashboard, busca e exportação. Seus dados ficam num SQLite local.</p>
-          <ul class="app-list">
-            <li>Instalador único para Windows 10/11, com atualização automática</li>
-            <li>Temas claro e escuro, 13 categorias, lembretes de vencimento</li>
-            <li>Sem conta, sem nuvem, sem mensalidade</li>
-          </ul>
-          <div class="app-actions">
-            <a class="button button-primary" href="https://github.com/AlessandroCoranFilho123/smart-finance/releases/latest" target="_blank" rel="noopener noreferrer">Baixar</a>
-            <a class="button button-quiet" href="https://smart-finance-site-seven.vercel.app/" target="_blank" rel="noopener noreferrer">Site</a>
-            <a class="button button-quiet" href="https://github.com/AlessandroCoranFilho123/smart-finance" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </article>
+          <div class="feature-list">
+            <article class="feature-item">
+              <h3>Quase zero custo</h3>
+              <p>Um processo com prioridade BELOW_NORMAL e EcoQoS, timer na virada exata do minuto e trim do working set após cada pintura. Medido: menos de 0,1% de um núcleo e ~0,2-1,3 MB.</p>
+              <div class="cost-line"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="feature-item">
+              <h3>Cada monitor, uma janela</h3>
+              <p>Uma janela por monitor com DPI individual, re-embed automático no reinício do Explorer, troca de resolução ou de fuso, e na volta da suspensão.</p>
+              <div class="mini-screens" aria-hidden="true">
+                <span class="screen screen-a"><i>1600×900</i></span>
+                <span class="screen screen-b"><i>1366×768</i></span>
+              </div>
+            </article>
+            <article class="feature-item">
+              <h3>Configuração em uma linha</h3>
+              <p>Cor de destaque, 24h ou 12h, segundos e trim, tudo no <code>clock.ini</code> ao lado do executável.</p>
+              <pre class="mini-ini"><code>accent = 0.23 0.51 0.96
+use24h = 1
+showseconds = 0</code></pre>
+            </article>
           </div>
-        </article>
+        </div>
+      </section>
 
-        <article class="app-card app-card--notes" id="notes">
-          <header class="app-head">
-            <img class="app-logo" src="assets/notes.png" alt="" width="44" height="44">
-            <div>
-              <p class="app-kicker">Editor de texto</p>
-              <h2>Slinky Notes</h2>
-            </div>
-          </header>
-          <p class="app-text">Um editor leve e nativo, com a simplicidade do Bloco de Notas clássico e abas de verdade: várias notas na mesma janela, em vez de uma janela por arquivo.</p>
-          <ul class="app-list">
-            <li>Abas, drag &amp; drop e associação com os tipos de texto</li>
-            <li>Localizar/substituir, impressão e recuperação automática</li>
-            <li>5 temas com contraste WCAG AA, incluindo Dracula</li>
-          </ul>
-          <div class="app-actions">
-            <a class="button button-primary" href="https://github.com/AlessandroCoranFilho123/slinky-notes/releases/latest" target="_blank" rel="noopener noreferrer">Baixar</a>
-            <a class="button button-quiet" href="https://github.com/AlessandroCoranFilho123/slinky-notes" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <section id="desktop" class="theme-section">
+        <div class="section-shell theme-layout">
+          <div>
+            <h2>Uma tela que desaparece.</h2>
+            <p class="theme-copy">O Horizon Clock não é um app: não tem janela para arrastar, nem ícone na barra de tarefas. Ele vive no wallpaper, se redesenha só quando o texto muda e continua lá quando o Explorer reinicia.</p>
+            <a class="text-link" href="https://github.com/AlessandroCoranFilho123/slinky-wallpaper#readme" target="_blank" rel="noopener noreferrer">Saiba mais sobre o projeto</a>
           </div>
-        </article>
+          <figure class="shot-frame">
+            <img src="assets/screenshot.png" alt="Horizon Clock no segundo monitor, sem apps abertos" width="1366" height="728">
+            <figcaption>Horizon Clock no segundo monitor, sem apps abertos.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="stack" class="stack-section section-shell">
+        <div class="section-intro">
+          <h2>Stack transparente.</h2>
+        </div>
+        <p class="section-copy">O Horizon Clock é um aplicativo nativo em C: a API do Windows direto, sem Electron, sem runtime e sem dependências externas em execução.</p>
+        <div class="stack-grid">
+          <article class="stack-item">
+            <h3>C11 / Win32</h3>
+            <p>Aplicativo nativo usando a API do Windows direto: janelas, timers, mensagens e DPI por monitor.</p>
+            <span class="stack-tag">C11 · Win32</span>
+          </article>
+          <article class="stack-item">
+            <h3>GDI</h3>
+            <p>Glow em scanlines de resolução real: tabela radial de 1 byte por pixel de raio e um buffer de uma linha.</p>
+            <span class="stack-tag">GDI · sem bitmap full-screen</span>
+          </article>
+          <article class="stack-item">
+            <h3>MinGW-w64</h3>
+            <p>Compila com gcc via <code>build.ps1</code>; o <code>setup.ps1</code> instala a toolchain fixada, verificada por SHA256.</p>
+            <span class="stack-tag">gcc · UCRT</span>
+          </article>
+          <article class="stack-item">
+            <h3>PowerShell</h3>
+            <p>Instalação por usuário em <code>%LOCALAPPDATA%</code> com autostart em HKCU: sem admin, sem serviço.</p>
+            <span class="stack-tag">ps1</span>
+          </article>
+          <article class="stack-item">
+            <h3>Windows 10/11</h3>
+            <p>WorkerW clássico e Progman no 24H2+, re-embed no TaskbarCreated, fuso e retomada de suspensão.</p>
+            <span class="stack-tag">x64</span>
+          </article>
+          <article class="stack-item">
+            <h3>MIT</h3>
+            <p>Código aberto, sem telemetria, sem conta e sem nuvem: o executável tem ~64 KB.</p>
+            <span class="stack-tag">~64 KB · MIT</span>
+          </article>
+        </div>
+        <a class="text-link stack-link" href="https://github.com/AlessandroCoranFilho123/slinky-wallpaper" target="_blank" rel="noopener noreferrer">Ver o código no GitHub</a>
+      </section>
+
+      <section id="instalar" class="download-section section-shell">
+        <div class="download-card">
+          <div><h2>Coloque no seu desktop.</h2></div>
+          <div class="download-actions">
+            <pre class="install-code"><code>.\setup.ps1
+.\build.ps1
+.\install.ps1</code></pre>
+            <p>Instala em <strong>%LOCALAPPDATA%\SlinkyWallpaper</strong>, registra o autostart e inicia. Desinstale com <strong>.\uninstall.ps1</strong>.</p>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <span>Slinky — apps nativos para Windows</span>
-        <span>Código aberto · MIT</span>
+    <footer class="site-footer section-shell">
+      <div class="brand"><img src="assets/logo.svg" alt=""><span>SlinkyWallpaper</span></div>
+      <p>Horizon Clock: a hora no seu desktop.</p>
+      <div class="footer-right">
+        <a class="github-link" href="https://github.com/AlessandroCoranFilho123/slinky-wallpaper" target="_blank" rel="noopener noreferrer" aria-label="GitHub do projeto SlinkyWallpaper" title="GitHub do projeto">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+        <span>© 2026, MIT</span>
       </div>
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>
