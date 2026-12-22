@@ -51,9 +51,11 @@ fração de núcleo ocupada é ~0,05%, ou seja, menos de 0,05 W adicionais.
 
 ## Build
 
-Requer MinGW-w64 (ex.: `winget install BrechtSanders.WinLibs.POSIX.UCRT`).
+Requer MinGW-w64. O `setup.ps1` baixa a versão fixada do WinLibs em
+`%LOCALAPPDATA%\mingw64`, com verificação SHA256 — sem winget e sem admin:
 
 ```powershell
+.\setup.ps1
 .\build.ps1
 ```
 
@@ -104,6 +106,7 @@ assets/screenshot.png   Horizon Clock no segundo monitor
 src/app.rc              recurso do ícone
 src/clock_wallpaper.c   aplicativo completo (Win32/GDI)
 clock.ini               configuração do wallpaper
+setup.ps1               baixa/instala MinGW-w64 em %LOCALAPPDATA% (SHA256)
 build.ps1               compila com MinGW-w64
 install.ps1             instala em %LOCALAPPDATA%, autostart + início
 uninstall.ps1           remove autostart + encerra

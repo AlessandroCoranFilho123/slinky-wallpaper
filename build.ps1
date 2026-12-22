@@ -11,6 +11,7 @@ function Find-Gcc {
     $cmd = Get-Command gcc.exe -ErrorAction SilentlyContinue
     if ($cmd) { return $cmd.Source }
     $roots = @(
+        "$env:LOCALAPPDATA\mingw64\bin",
         "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin",
         'C:\msys64\mingw64\bin',
         'C:\mingw64\bin'
@@ -22,7 +23,7 @@ function Find-Gcc {
     $winget = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter 'gcc.exe' -Recurse -ErrorAction SilentlyContinue |
               Select-Object -First 1
     if ($winget) { return $winget.FullName }
-    throw 'gcc.exe (MinGW-w64) not found. Install with: winget install BrechtSanders.WinLibs.POSIX.UCRT'
+    throw 'gcc.exe (MinGW-w64) not found. Run .\setup.ps1 to install it (or: winget install BrechtSanders.WinLibs.POSIX.UCRT)'
 }
 
 $gcc = Find-Gcc
