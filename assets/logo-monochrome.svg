@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="logo-mono-title">
+  <title id="logo-mono-title">Slinky Wallpaper</title>
+  <desc id="logo-mono-desc">Relógio monocromático em currentColor, para uso embutido em interfaces claras ou escuras.</desc>
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <circle cx="32" cy="32" r="24" stroke-width="5"/>
+    <path d="M32 32l-10-7" stroke-width="5.5"/>
+    <path d="M32 32l13-8" stroke-width="5.5"/>
+  </g>
+  <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+</svg>
