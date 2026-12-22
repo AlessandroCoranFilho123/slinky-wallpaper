@@ -112,6 +112,7 @@ src/clock_wallpaper.c   aplicativo completo (Win32/GDI)
 clock.ini               configuração do wallpaper
 setup.ps1               baixa/instala MinGW-w64 em %LOCALAPPDATA% (SHA256)
 build.ps1               compila com MinGW-w64
+site/                   landing page (Slinky Finance + Slinky Notes)
 install.ps1             instala em %LOCALAPPDATA%, autostart + início
 uninstall.ps1           remove autostart + encerra
 LICENSE                 licença MIT
