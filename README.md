@@ -59,6 +59,11 @@ Requer MinGW-w64. O `setup.ps1` baixa a versão fixada do WinLibs em
 .\build.ps1
 ```
 
+O `setup.ps1` valida o zip por SHA256, extrai para uma pasta temporária e só
+substitui a instalação após conferir `gcc.exe` e `windres.exe`. Se a extração
+falhar (antivírus ou espaço em disco), apague `%TEMP%\winlibs-mingw64.zip` e
+rode de novo.
+
 Gera `horizon-clock.exe` na raiz do projeto, com o ícone de `assets/app.ico`
 embutido via `windres` (`src/app.rc`).
 
