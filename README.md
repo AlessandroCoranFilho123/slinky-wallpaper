@@ -46,8 +46,7 @@ Máquina de teste: Windows 10 Pro 19045, Ryzen 7 5700X, 2 monitores
 Medido com `Get-Process CPU/WorkingSet64` e
 `Win32_PerfFormattedData_PerfProc_Process`. O commit privado é maior que o
 working set porque inclui páginas não residentes; o uso real de RAM é o working
-set. Não há medidor de energia acessível neste desktop; pelo tempo de CPU, a
-fração de núcleo ocupada é ~0,05%, ou seja, menos de 0,05 W adicionais.
+set. Consumo de energia não foi medido.
 
 ## Build
 
