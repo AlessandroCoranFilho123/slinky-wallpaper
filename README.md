@@ -1,5 +1,7 @@
 # SlinkyWallpaper
 
+![Logo do SlinkyWallpaper](assets/logo.svg)
+
 Wallpapers nativos, leves e sem navegador para o desktop do Windows.
 
 O primeiro wallpaper do projeto é o **Horizon Clock** - uma releitura nativa do
@@ -68,12 +70,22 @@ Gera `horizon-clock.exe` na raiz do projeto.
 ## Instalar / desinstalar
 
 ```powershell
-.\install.ps1     # registra autostart (HKCU\...\Run) e (re)inicia
+.\install.ps1     # copia para %LOCALAPPDATA%\SlinkyWallpaper, registra autostart e inicia
 .\uninstall.ps1   # remove autostart e encerra
 ```
 
-O autostart aponta para o `horizon-clock.exe` desta pasta; se você mover o
-projeto, rode `install.ps1` de novo.
+O `install.ps1` também desativa o autostart do frame-rust (entrada em
+`HKCU\...\Run` e `start_with_windows` em `%APPDATA%\frame-rust\settings.json`),
+para os dois wallpapers não disputarem o mesmo espaço no logon.
+
+Depois de instalado, o projeto pode ser movido ou apagado: o Windows inicia o
+`horizon-clock.exe` a partir de `%LOCALAPPDATA%\SlinkyWallpaper`. Para
+atualizar, rode `build.ps1` e `install.ps1` de novo. O `clock.ini` já existente
+na pasta instalada é preservado; apague-o antes de reinstalar se quiser voltar
+ao padrão.
+
+O `uninstall.ps1` mantém os arquivos instalados por padrão. Use
+`.\uninstall.ps1 -RemoveFiles` para apagar também `%LOCALAPPDATA%\SlinkyWallpaper`.
 
 ## Configuração (`clock.ini`)
 
@@ -99,10 +111,11 @@ trim = 1                 ; trim do working set após cada pintura
 ## Estrutura
 
 ```
+assets/logo.svg         logo do projeto
 src/clock_wallpaper.c   aplicativo completo (Win32/GDI)
 clock.ini               configuração do wallpaper
 build.ps1               compila com MinGW-w64
-install.ps1             autostart + início
+install.ps1             instala em %LOCALAPPDATA%, autostart + início
 uninstall.ps1           remove autostart + encerra
 reference/              cópia local do wallpaper original (HTML/CSS/JS), não versionada
 ```

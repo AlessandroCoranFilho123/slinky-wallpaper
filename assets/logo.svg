@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">SlinkyWallpaper</title>
+  <desc id="logo-desc">Relógio branco sobre um quadrado azul arredondado com o canto dobrado como papel de parede.</desc>
+  <defs>
+    <linearGradient id="tile" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <clipPath id="tile-clip">
+      <rect x="4" y="4" width="56" height="56" rx="14"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#tile)"/>
+  <g clip-path="url(#tile-clip)">
+    <path d="M44 64 64 44v20z" fill="#ffffff" opacity=".18"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <circle cx="32" cy="29" r="13.5" stroke-width="4"/>
+    <path d="M32 29l-6.5-4.5" stroke-width="4.5"/>
+    <path d="M32 29l9-5.5" stroke-width="4.5"/>
+  </g>
+  <circle cx="32" cy="29" r="2.5" fill="#ffffff"/>
+</svg>
