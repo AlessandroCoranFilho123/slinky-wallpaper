@@ -2,6 +2,10 @@
 
 Wallpapers nativos, leves e sem navegador para o desktop do Windows.
 
+<p align="center">
+  <a href="https://slinky-wallpaper-site.vercel.app/"><img src="https://img.shields.io/badge/SITE-4f7dff?style=for-the-badge&amp;labelColor=090d14" alt="Site do SlinkyWallpaper"></a>
+</p>
+
 ## Horizon Clock
 
 ![Horizon Clock no segundo monitor, sem apps abertos](assets/screenshot.png)
