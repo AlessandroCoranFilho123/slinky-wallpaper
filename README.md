@@ -112,6 +112,7 @@ clock.ini               configuração do wallpaper
 build.ps1               compila com MinGW-w64
 install.ps1             instala em %LOCALAPPDATA%, autostart + início
 uninstall.ps1           remove autostart + encerra
+LICENSE                 licença MIT
 ```
 
 ## Limitações
@@ -119,3 +120,7 @@ uninstall.ps1           remove autostart + encerra
 - Só Windows (Win32).
 - Um processo por sessão; uma janela por monitor (até 8).
 - Se outro wallpaper ou player for aberto por cima, ele cobre este.
+
+## Licença
+
+MIT - veja [LICENSE](LICENSE).
