@@ -1,18 +1,10 @@
-<p align="center">
-  <img src="assets/logo.svg" width="96" height="96" alt="Logo do SlinkyWallpaper">
-</p>
-
 # SlinkyWallpaper
 
 Wallpapers nativos, leves e sem navegador para o desktop do Windows.
 
-O primeiro wallpaper do projeto é o **Horizon Clock** - uma releitura nativa do
-relógio "Minimalist Glass Clock": hora, data e um glow radial suave, desenhados
-com Win32/GDI e encaixados atrás dos ícones do desktop.
+## Horizon Clock
 
 ![Horizon Clock no segundo monitor, sem apps abertos](assets/screenshot.png)
-
-## Horizon Clock
 
 - Hora: `Segoe UI Light`, `clamp(64px, 11vw, 148px)`, letter-spacing 0.06em, `#f8fafc`.
 - Data: `clamp(14px, 1.6vw, 22px)`, letter-spacing 0.24em, maiúsculas,
