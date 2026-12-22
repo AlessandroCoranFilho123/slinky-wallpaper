@@ -58,6 +58,8 @@ Requer MinGW-w64. O `setup.ps1` baixa a versão fixada do WinLibs em
 `%LOCALAPPDATA%\mingw64`, com verificação SHA256 — sem winget e sem admin:
 
 ```powershell
+git clone https://github.com/AlessandroCoranFilho123/slinky-wallpaper.git
+cd slinky-wallpaper
 .\setup.ps1
 .\build.ps1
 ```
