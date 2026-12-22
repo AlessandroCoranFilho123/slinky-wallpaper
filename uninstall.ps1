@@ -1,6 +1,5 @@
 #requires -Version 5.1
-# Remove o autostart e encerra o horizon-clock. O frame-rust não é tocado aqui;
-# para voltar a usá-lo, reative o autostart pela interface dele (Settings).
+# Remove o autostart e encerra o horizon-clock.
 #
 #   .\uninstall.ps1              -> remove autostart e encerra
 #   .\uninstall.ps1 -RemoveFiles -> também apaga %LOCALAPPDATA%\SlinkyWallpaper

@@ -1,16 +1,18 @@
-# SlinkyWallpaper
+<p align="center">
+  <img src="assets/logo.svg" width="96" height="96" alt="Logo do SlinkyWallpaper">
+</p>
 
-![Logo do SlinkyWallpaper](assets/logo.svg)
+# SlinkyWallpaper
 
 Wallpapers nativos, leves e sem navegador para o desktop do Windows.
 
 O primeiro wallpaper do projeto é o **Horizon Clock** - uma releitura nativa do
-relógio "Minimalist Glass Clock" (`reference/index.html`): hora, data e um glow
-radial suave, desenhados com Win32/GDI e encaixados atrás dos ícones do desktop.
+relógio "Minimalist Glass Clock": hora, data e um glow radial suave, desenhados
+com Win32/GDI e encaixados atrás dos ícones do desktop.
+
+![Horizon Clock no segundo monitor, sem apps abertos](assets/screenshot.png)
 
 ## Horizon Clock
-
-![não há imagem versionada: gere com `.\horizon-clock.exe --render out.bmp 1600 900`]
 
 - Hora: `Segoe UI Light`, `clamp(64px, 11vw, 148px)`, letter-spacing 0.06em, `#f8fafc`.
 - Data: `clamp(14px, 1.6vw, 22px)`, letter-spacing 0.24em, maiúsculas,
@@ -43,7 +45,7 @@ Máquina de teste: Windows 10 Pro 19045, Ryzen 7 5700X, 2 monitores
 | Métrica | Valor |
 |---|---|
 | Processos | 1 |
-| CPU em regime | 0,03-0,05 s por minuto -> < 0,1% de um núcleo (2 medições: 0,045% e 0,072%) |
+| CPU em regime | 0,03-0,05 s por minuto -> < 0,1% de um núcleo |
 | Working set | ~0,2-1,3 MB conforme páginas residentes (após trim: ~220 KB) |
 | Working set privado | ~100 KB |
 | Commit privado | ~1,7 MB |
@@ -52,10 +54,8 @@ Máquina de teste: Windows 10 Pro 19045, Ryzen 7 5700X, 2 monitores
 Medido com `Get-Process CPU/WorkingSet64` e
 `Win32_PerfFormattedData_PerfProc_Process`. O commit privado é maior que o
 working set porque inclui páginas não residentes; o uso real de RAM é o working
-set.
-
-Para comparação, o mesmo wallpaper rodando via frame-rust + WebView2 usava
-~180 MB em 6 processos de navegador, além do app.
+set. Não há medidor de energia acessível neste desktop; pelo tempo de CPU, a
+fração de núcleo ocupada é ~0,05%, ou seja, menos de 0,05 W adicionais.
 
 ## Build
 
@@ -74,10 +74,6 @@ Gera `horizon-clock.exe` na raiz do projeto.
 .\uninstall.ps1   # remove autostart e encerra
 ```
 
-O `install.ps1` também desativa o autostart do frame-rust (entrada em
-`HKCU\...\Run` e `start_with_windows` em `%APPDATA%\frame-rust\settings.json`),
-para os dois wallpapers não disputarem o mesmo espaço no logon.
-
 Depois de instalado, o projeto pode ser movido ou apagado: o Windows inicia o
 `horizon-clock.exe` a partir de `%LOCALAPPDATA%\SlinkyWallpaper`. Para
 atualizar, rode `build.ps1` e `install.ps1` de novo. O `clock.ini` já existente
@@ -89,10 +85,8 @@ O `uninstall.ps1` mantém os arquivos instalados por padrão. Use
 
 ## Configuração (`clock.ini`)
 
-Mesmas propriedades do `reference/project.json`:
-
 ```ini
-accent = 0.23 0.51 0.96   ; "r g b" 0..1 ou #rrggbb (schemecolor)
+accent = 0.23 0.51 0.96   ; "r g b" 0..1 ou #rrggbb
 use24h = 1               ; 0 = 12h com AM/PM
 showseconds = 0          ; 1 = HH:MM:SS
 trim = 1                 ; trim do working set após cada pintura
@@ -112,18 +106,16 @@ trim = 1                 ; trim do working set após cada pintura
 
 ```
 assets/logo.svg         logo do projeto
+assets/screenshot.png   Horizon Clock no segundo monitor
 src/clock_wallpaper.c   aplicativo completo (Win32/GDI)
 clock.ini               configuração do wallpaper
 build.ps1               compila com MinGW-w64
 install.ps1             instala em %LOCALAPPDATA%, autostart + início
 uninstall.ps1           remove autostart + encerra
-reference/              cópia local do wallpaper original (HTML/CSS/JS), não versionada
 ```
 
 ## Limitações
 
 - Só Windows (Win32).
 - Um processo por sessão; uma janela por monitor (até 8).
-- Se outro wallpaper/player (ex.: frame-rust) for aberto por cima, ele cobre
-  este.
-- `reference/` fica fora do git (conteúdo de terceiros usado só para comparação).
+- Se outro wallpaper ou player for aberto por cima, ele cobre este.

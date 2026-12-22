@@ -1,6 +1,6 @@
 #requires -Version 5.1
 # Instala o Horizon Clock em %LOCALAPPDATA%\SlinkyWallpaper, registra o
-# autostart no Windows e remove o autostart concorrente do frame-rust.
+# autostart no Windows e inicia o wallpaper.
 #
 #   .\install.ps1          -> instala, registra autostart e inicia
 #   .\install.ps1 -NoStart -> instala e registra, sem iniciar agora
@@ -38,32 +38,6 @@ if ((Test-Path $sourceIni) -and -not (Test-Path $installedIni)) {
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 New-ItemProperty $run -Name 'horizon-clock' -Value ('"' + $installedExe + '"') -PropertyType String -Force | Out-Null
 "Autostart registrado: horizon-clock -> $installedExe"
-
-# frame-rust: desativa o autostart para não concorrer com este wallpaper.
-$frameRust = $false
-$cfg = "$env:APPDATA\frame-rust\settings.json"
-if (Test-Path $cfg) {
-    try {
-        $json = Get-Content $cfg -Raw | ConvertFrom-Json
-        if ($json.PSObject.Properties['start_with_windows'] -and $json.start_with_windows) {
-            $json.start_with_windows = $false
-            $json | ConvertTo-Json -Depth 12 | Set-Content $cfg -Encoding UTF8
-            "frame-rust: start_with_windows = false"
-            $frameRust = $true
-        }
-    } catch {
-        "AVISO: não alterei $cfg ($($_.Exception.Message))"
-    }
-}
-foreach ($key in @($run, 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run')) {
-    $value = Get-ItemProperty -Path $key -Name 'frame-rust' -ErrorAction SilentlyContinue
-    if ($null -ne $value) {
-        Remove-ItemProperty -Path $key -Name 'frame-rust'
-        "frame-rust: autostart removido de $key"
-        $frameRust = $true
-    }
-}
-if (-not $frameRust) { "frame-rust: nenhum autostart encontrado" }
 
 if (-not $NoStart) {
     Start-Process -FilePath $installedExe -WorkingDirectory $installDir

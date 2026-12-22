@@ -1,5 +1,5 @@
 #requires -Version 5.1
-# Builds horizon-clock.exe with MinGW-w64 gcc (no Rust toolchain / WebView2 needed).
+# Builds horizon-clock.exe with MinGW-w64 gcc.
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $src  = Join-Path $here 'src\clock_wallpaper.c'

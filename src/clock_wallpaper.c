@@ -1,12 +1,10 @@
 /*
  * horizon-clock.exe - SlinkyWallpaper's Horizon Clock
  * ---------------------------------------------------------------------------
- * Native, single-purpose renderer for the "Minimalist Glass Clock" wallpaper
- * (reference/index.html + reference/project.json, local copies). Replaces the
- * WebView2/Chromium runtime with plain Win32 GDI drawing embedded behind
- * desktop icons (WorkerW/Progman).
+ * Native, single-purpose renderer for the Horizon Clock wallpaper: plain
+ * Win32 GDI drawing embedded behind desktop icons (WorkerW/Progman).
  *
- * Behaviour replicated from the original index.html:
+ * Visual spec:
  *   - background #090d14
  *   - centered radial accent glow (54vmax circle, blur 90px, opacity 0.22,
  *     radial-gradient(circle, accent, transparent 70%))
@@ -18,7 +16,7 @@
  *   - updates in real time (timer armed for the exact next second/minute boundary)
  *
  * Resource design:
- *   - No WebView2, no GPU context, no animation loop.
+ *   - No embedded browser, no GPU context, no animation loop.
  *   - One timer wake per minute by default (per second if showSeconds=1).
  *   - Repaint only when the rendered time string actually changes.
  *   - Glow: 1-byte-per-radius profile (~1 KB) + one scanline buffer, painted at
@@ -105,7 +103,7 @@ static int  g_raisedMode = 0;
 static int  g_destroying = 0;
 static int  g_debugDupMonitors = 0; /* --debug-dup-monitors: simulate a 2nd display */
 
-/* Config (defaults mirror ../project.json + current user overrides) */
+/* Config (defaults + overrides from clock.ini) */
 static float g_accentR = 0.23f;
 static float g_accentG = 0.51f;
 static float g_accentB = 0.96f;
@@ -178,9 +176,9 @@ static float clamp_f(float v, float lo, float hi) {
 
 static void trim_working_set(void) {
     if (!g_trimWorkingSet) return;
-    /* Same idea as frame-rust's trim_process_working_set(): empty the
-     * process working set after startup/paint so idle RAM stays minimal.
-     * Private commit is what remains; pages fault back in once per minute. */
+    /* Empty the process working set after startup/paint so idle RAM stays
+     * minimal. Private commit is what remains; pages fault back in once per
+     * minute. */
     SetProcessWorkingSetSize(GetCurrentProcess(), (SIZE_T)-1, (SIZE_T)-1);
 }
 
@@ -233,7 +231,7 @@ static int read_text_file(const wchar_t *path, wchar_t *out, int cap) {
 }
 
 /* ------------------------------------------------------------------------- */
-/* Config (clock.ini next to the exe; keys mirror project.json properties)    */
+/* Config (clock.ini next to the exe)                                          */
 /* ------------------------------------------------------------------------- */
 
 static wchar_t *trim_ws(wchar_t *s) {
