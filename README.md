@@ -112,6 +112,8 @@ trim = 1                 ; trim do working set após cada pintura
 ```
 assets/app.ico          ícone embutido no executável
 assets/logo.svg         logo do projeto
+assets/logo-monochrome.svg  relógio monocromático (currentColor)
+assets/social-preview.png  imagem social 1280x640 (OG e preview do GitHub)
 assets/screenshot.png   Horizon Clock no segundo monitor
 src/app.rc              recurso do ícone
 src/clock_wallpaper.c   aplicativo completo (Win32/GDI)
