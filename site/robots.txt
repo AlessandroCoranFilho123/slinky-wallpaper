@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://slinky-wallpaper-site.vercel.app/sitemap.xml
