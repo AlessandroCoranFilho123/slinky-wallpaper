@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Slinky Wallpaper: um wallpaper nativo para Windows que desenha a hora e a data atrás dos ícones, com um processo de ~1 MB, sem navegador embutido.">
+    <meta name="description" content="Slinky Wallpaper: um wallpaper nativo para Windows e Linux (X11) que desenha a hora e a data atrás dos ícones, com um processo de ~1 MB, sem navegador embutido.">
     <meta name="theme-color" content="#090d14">
     <link rel="canonical" href="https://slinky-wallpaper-site.vercel.app/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Slinky Wallpaper — hora e data no desktop">
-    <meta property="og:description" content="Wallpaper nativo para Windows: a hora e a data atrás dos ícones, com ~1 MB e sem navegador embutido.">
+    <meta property="og:description" content="Wallpaper nativo para Windows e Linux (X11): a hora e a data atrás dos ícones, com ~1 MB e sem navegador embutido.">
     <meta property="og:url" content="https://slinky-wallpaper-site.vercel.app/">
     <meta property="og:image" content="https://slinky-wallpaper-site.vercel.app/assets/og.png">
     <meta property="og:image:width" content="1280">
@@ -49,7 +49,7 @@
             <a class="button button-primary" href="https://github.com/AlessandroCoranFilho123/slinky-wallpaper" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
             <a class="button button-quiet" href="#instalar">Como instalar</a>
           </div>
-          <p class="microcopy">Windows 10/11 · código aberto · MIT</p>
+          <p class="microcopy">Windows 10/11 · Linux (X11) · código aberto · MIT</p>
         </div>
         <div class="clock-window" aria-label="Prévia visual do Slinky Wallpaper">
           <div class="window-topbar">
@@ -71,7 +71,7 @@
         <div class="feature-grid">
           <article class="feature-spotlight">
             <h3>No fundo do desktop</h3>
-            <p>A janela é reparentada atrás dos ícones: no WorkerW clássico (Windows 10/11) ou no Progman atrás do SHELLDLL_DefView no Windows 11 24H2+. Sem ativação, mouse-transparente.</p>
+            <p>No Windows a janela é reparentada atrás dos ícones: no WorkerW clássico (Windows 10/11) ou no Progman atrás do SHELLDLL_DefView no Windows 11 24H2+. No Linux (X11/XWayland), é uma janela _NET_WM_WINDOW_TYPE_DESKTOP com cliques transparentes. Sem ativação, mouse-transparente.</p>
             <div class="mini-desktop" aria-hidden="true">
               <div class="md-clock"><b>21:42</b><i>segunda, 21 de dezembro</i></div>
             </div>
@@ -142,9 +142,9 @@ showseconds = 0</code></pre>
             <span class="stack-tag">ps1</span>
           </article>
           <article class="stack-item">
-            <h3>Windows 10/11</h3>
-            <p>WorkerW clássico e Progman no 24H2+, re-embed no TaskbarCreated, fuso e retomada de suspensão.</p>
-            <span class="stack-tag">x64</span>
+            <h3>Windows 10/11 e Linux (X11)</h3>
+            <p>WorkerW clássico e Progman no 24H2+; no Linux, janela desktop EWMH via X11/XWayland com Cairo/Pango. Re-embed no TaskbarCreated/XRandR, fuso e retomada de suspensão.</p>
+            <span class="stack-tag">x64 · X11</span>
           </article>
           <article class="stack-item">
             <h3>MIT</h3>
@@ -159,10 +159,15 @@ showseconds = 0</code></pre>
         <div class="download-card">
           <div><h2>Coloque no seu desktop.</h2></div>
           <div class="download-actions">
-            <pre class="install-code"><code>.\setup.ps1
+            <pre class="install-code"><code># Windows
+.\setup.ps1
 .\build.ps1
-.\install.ps1</code></pre>
-            <p>Instala em <strong>%LOCALAPPDATA%\SlinkyWallpaper</strong>, registra o autostart e inicia. Desinstale com <strong>.\uninstall.ps1</strong>.</p>
+.\install.ps1
+
+# Linux (X11/XWayland)
+make
+./install.sh</code></pre>
+            <p>No Windows, instala em <strong>%LOCALAPPDATA%\SlinkyWallpaper</strong> e desinstala com <strong>.\uninstall.ps1</strong>. No Linux, instala em <strong>~/.local/bin/SlinkyWallpaper</strong> (config em <strong>~/.config/slinky-wallpaper</strong>) e desinstala com <strong>./uninstall.sh</strong>.</p>
           </div>
         </div>
       </section>

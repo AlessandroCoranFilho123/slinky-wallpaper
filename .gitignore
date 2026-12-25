@@ -1,4 +1,6 @@
 # artefatos de build
 SlinkyWallpaper.exe
+SlinkyWallpaper
+dist/
 *.bmp
 *.log

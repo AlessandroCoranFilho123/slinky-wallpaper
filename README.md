@@ -1,6 +1,6 @@
 # Slinky Wallpaper
 
-Wallpapers nativos, leves e sem navegador para o desktop do Windows.
+Wallpapers nativos, leves e sem navegador para o desktop do Windows e do Linux (X11/XWayland).
 
 <p align="center">
   <a href="https://slinky-wallpaper-site.vercel.app/"><img src="https://img.shields.io/badge/SITE-4f7dff?style=for-the-badge&amp;labelColor=090d14" alt="Site do Slinky Wallpaper"></a>
@@ -33,6 +33,20 @@ Wallpapers nativos, leves e sem navegador para o desktop do Windows.
   suspensão.
 - Prioridade `BELOW_NORMAL` + EcoQoS + trim do working set após cada pintura.
 
+## Edições e releases
+
+O mesmo repositório entrega duas versões do app, com o mesmo visual e o mesmo
+`clock.ini`:
+
+- **Windows (`SlinkyWallpaper-Windows-x64.zip`)**: Win32/GDI nativo em C,
+  compilado com MinGW-w64 (`src/clock_wallpaper.c`).
+- **Linux (`SlinkyWallpaper-Linux-x64.tar.gz`)**: X11/XWayland nativo em C com
+  Cairo + Pango (`src/clock_wallpaper_linux.c`), dependências do sistema
+  mínimas (libX11, libXext, libXrandr, Cairo, Pango).
+
+Cada tag `v*` dispara `.github/workflows/release.yml`, que compila e testa as
+duas edições e anexa os dois artefatos na release do GitHub.
+
 ## Resultados medidos
 
 Máquina de teste: Windows 10 Pro 19045, Ryzen 7 5700X, 2 monitores
@@ -52,7 +66,7 @@ Medido com `Get-Process CPU/WorkingSet64` e
 working set porque inclui páginas não residentes; o uso real de RAM é o working
 set. Consumo de energia não foi medido.
 
-## Build
+## Build (Windows)
 
 Requer MinGW-w64. O `setup.ps1` baixa a versão fixada do WinLibs em
 `%LOCALAPPDATA%\mingw64`, com verificação SHA256 — sem winget e sem admin:
@@ -72,7 +86,29 @@ rode de novo.
 Gera `SlinkyWallpaper.exe` na raiz do projeto, com o ícone de `assets/app.ico`
 embutido via `windres` (`src/app.rc`).
 
+## Build (Linux)
+
+Requer `gcc`/`clang`, `make`, `pkg-config` e os headers de desenvolvimento:
+
+- Debian/Ubuntu: `sudo apt install build-essential pkg-config libx11-dev libxext-dev libxrandr-dev libcairo2-dev libpango1.0-dev fonts-dejavu-core`
+- Fedora: `sudo dnf install gcc make pkgconf-pkg-config libX11-devel libXext-devel libXrandr-devel cairo-devel pango-devel dejavu-sans-fonts`
+- Arch: `sudo pacman -S base-devel pkgconf libx11 libxext libxrandr cairo pango ttf-dejavu`
+
+```sh
+git clone https://github.com/AlessandroCoranFilho123/slinky-wallpaper.git
+cd slinky-wallpaper
+make
+make test        # testes headless de config, --dump e --render (sem X)
+./SlinkyWallpaper
+```
+
+Gera o binário `SlinkyWallpaper` na raiz. No Linux o app usa uma janela
+`_NET_WM_WINDOW_TYPE_DESKTOP` (EWMH) com forma de entrada vazia (cliques passam
+direto para o desktop) e acompanha monitores via XRandR.
+
 ## Instalar / desinstalar
+
+### Windows
 
 ```powershell
 .\install.ps1     # copia para %LOCALAPPDATA%\SlinkyWallpaper, registra autostart e inicia
@@ -88,6 +124,29 @@ ao padrão.
 O `uninstall.ps1` mantém os arquivos instalados por padrão. Use
 `.\uninstall.ps1 -RemoveFiles` para apagar também `%LOCALAPPDATA%\SlinkyWallpaper`.
 
+### Linux
+
+```sh
+./install.sh              # instala em ~/.local/bin, copia config/ícone/autostart e inicia
+./install.sh --no-start   # instala e registra autostart sem iniciar agora
+./uninstall.sh            # remove autostart/atalho/ícone e encerra
+./uninstall.sh --remove-files  # também apaga binário e ~/.config/slinky-wallpaper
+```
+
+Caminhos XDG usados no Linux:
+
+- binário: `~/.local/bin/SlinkyWallpaper`
+- configuração: `~/.config/slinky-wallpaper/clock.ini` (lida na inicialização;
+  `$SLINKY_WALLPAPER_CONFIG` sobrescreve o caminho)
+- autostart: `~/.config/autostart/slinky-wallpaper.desktop`
+- atalho/ícone: `~/.local/share/applications/slinky-wallpaper.desktop` e
+  `~/.local/share/icons/hicolor/scalable/apps/slinky-wallpaper.svg`
+
+Se o `clock.ini` não existir nos caminhos acima, o app usa o `clock.ini` ao lado
+do executável (útil ao rodar direto do repositório). As chaves são as mesmas do
+Windows; `trim` é aceita por paridade e ignorada no Linux (o kernel gerencia
+páginas). A chave opcional `font` permite escolher a família de fonte.
+
 ## Configuração (`clock.ini`)
 
 ```ini
@@ -99,6 +158,8 @@ trim = 1                 ; trim do working set após cada pintura
 
 ## Diagnóstico
 
+### Windows
+
 ```powershell
 .\SlinkyWallpaper.exe --dump "$env:TEMP\clock.txt"          # texto e data formatados
 .\SlinkyWallpaper.exe --render "$env:TEMP\c.bmp" 1600 900   # frame do wallpaper
@@ -106,6 +167,23 @@ trim = 1                 ; trim do working set após cada pintura
 .\SlinkyWallpaper.exe --log "$env:TEMP\clock.log"           # log de ticks/pintura
 .\SlinkyWallpaper.exe --quit                               # encerra a instância
 ```
+
+### Linux
+
+```sh
+./SlinkyWallpaper --dump /tmp/clock.txt          # texto e data formatados (headless)
+./SlinkyWallpaper --render /tmp/c.bmp 1600 900   # frame do wallpaper (headless)
+./SlinkyWallpaper --debug-dup-monitors           # simula um 2o monitor
+./SlinkyWallpaper --log /tmp/clock.log           # log de ticks/pintura
+./SlinkyWallpaper --quit                         # encerra a instância (SIGTERM via pid)
+./SlinkyWallpaper --log /tmp/clock.log &         # rodar em primeiro plano com log
+```
+
+No Linux, `SLINKY_WALLPAPER_DPI` (ex.: `144`) força a escala quando o
+`Xft.dpi` não está disponível (por exemplo em ambientes Wayland/XWayland
+fracionários). `localedef`/idioma do sistema (`LANG=pt_BR.UTF-8`) define o
+formato da data; a fonte segue `Segoe UI` → `Inter` → `Noto Sans` →
+`DejaVu Sans` → demais fontes disponíveis.
 
 ## Estrutura
 
@@ -121,6 +199,12 @@ clock.ini               configuração do wallpaper
 setup.ps1               baixa/instala MinGW-w64 em %LOCALAPPDATA% (SHA256)
 build.ps1               compila com MinGW-w64
 site/                   landing page do projeto (Slinky Wallpaper)
+src/clock_wallpaper_linux.c  app da edição Linux (X11/XWayland, Cairo/Pango)
+Makefile                build Linux (gcc/clang + pkg-config)
+install.sh              instala no Linux (XDG: ~/.local/bin, ~/.config, autostart)
+uninstall.sh            desinstala no Linux (--remove-files apaga tudo)
+tests/linux-smoke.sh    testes headless da edição Linux
+.github/workflows/      CI (Linux + Windows) e release com dois artefatos
 install.ps1             instala em %LOCALAPPDATA%, autostart + início
 uninstall.ps1           remove autostart + encerra
 LICENSE                 licença MIT
@@ -128,9 +212,19 @@ LICENSE                 licença MIT
 
 ## Limitações
 
-- Só Windows (Win32).
-- Um processo por sessão; uma janela por monitor (até 8).
-- Se outro wallpaper ou player for aberto por cima, ele cobre este.
+- **Windows**: Win32/GDI, um processo por sessão; uma janela por monitor
+  (até 8); se outro wallpaper ou player for aberto por cima, ele cobre este.
+- **Linux**: sessões com servidor X11. Em sessões Wayland o app roda via
+  **XWayland** (padrão na maioria das distros), mas o suporte a janelas de
+  desktop atrás dos ícones varia por compositor: funciona melhor em X11 e
+  KDE/XFCE/MATE/Cinnamon; GNOME Wayland/Shell pode não manter a janela atrás
+  dos ícones. Não há suporte nativo a Wayland puro (wlr-layer-shell) nesta
+  versão.
+- A fonte `Segoe UI` é proprietária do Windows; no Linux o app usa a primeira
+  fonte livre disponível da lista, então o desenho não é pixel-idêntico ao
+  Windows.
+- As métricas de CPU/RAM da tabela acima foram medidas no Windows; no Linux o
+  consumo ainda precisa ser remedido em cada ambiente.
 
 ## Licença
 

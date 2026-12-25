@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config \
+            libx11-dev libxext-dev libxrandr-dev libcairo2-dev libpango1.0-dev \
+            fonts-dejavu-core xvfb
+      - name: Build
+        run: make
+      - name: Smoke tests (headless)
+        run: make test
+      - name: Xvfb startup and --quit
+        run: |
+          xvfb-run -a sh -c '
+            set -eu
+            ./SlinkyWallpaper --log /tmp/slinky.log &
+            pid=$!
+            sleep 2
+            kill -0 "$pid"
+            ./SlinkyWallpaper --quit
+            wait "$pid" || true
+            test -s /tmp/slinky.log
+            grep -q "start" /tmp/slinky.log
+          '
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MinGW-w64
+        shell: powershell
+        run: .\setup.ps1
+      - name: Build
+        shell: powershell
+        run: .\build.ps1
+      - name: Smoke test (--dump)
+        shell: powershell
+        run: |
+          .\SlinkyWallpaper.exe --dump "$env:TEMP\slinky-ci-dump.txt"
+          if ($LASTEXITCODE -ne 0) { throw "dump failed" }
+          Get-Content "$env:TEMP\slinky-ci-dump.txt"
