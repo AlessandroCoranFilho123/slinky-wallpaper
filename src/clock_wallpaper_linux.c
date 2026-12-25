@@ -440,19 +440,18 @@ static void format_time_value(const struct tm *tm, char *out, size_t cap) {
 static void build_date_pattern(void) {
     const char *loc = setlocale(LC_TIME, NULL);
     if (!loc) loc = "C";
+    const char *pat = "%A, %B %d";
     if (!strncmp(loc, "pt", 2) || !strncmp(loc, "es", 2) || !strncmp(loc, "gl", 2) ||
         !strncmp(loc, "ca", 2)) {
-        snprintf(g_datePattern, sizeof(g_datePattern), "%A, %d de %B");
+        pat = "%A, %d de %B";
     } else if (!strncmp(loc, "fr", 2)) {
-        snprintf(g_datePattern, sizeof(g_datePattern), "%A %d %B");
+        pat = "%A %d %B";
     } else if (!strncmp(loc, "de", 2)) {
-        snprintf(g_datePattern, sizeof(g_datePattern), "%A, %d. %B");
+        pat = "%A, %d. %B";
     } else if (!strncmp(loc, "it", 2) || !strncmp(loc, "nl", 2)) {
-        snprintf(g_datePattern, sizeof(g_datePattern), "%A %d %B");
-    } else {
-        /* en, C, POSIX and fallback */
-        snprintf(g_datePattern, sizeof(g_datePattern), "%A, %B %d");
+        pat = "%A %d %B";
     }
+    snprintf(g_datePattern, sizeof(g_datePattern), "%s", pat);
 }
 
 static void utf8_toupper(const char *in, char *out, size_t cap) {
@@ -929,9 +928,7 @@ static void handle_xevent(App *a, XEvent *ev) {
         rebuild_all(a);
         return;
     }
-    if (a->rr_event_base && (ev->type == a->rr_event_base + RRNotify ||
-                             ev->type == a->rr_event_base + RRCrtcChangeNotify ||
-                             ev->type == a->rr_event_base + RROutputChangeNotify)) {
+    if (a->rr_event_base && ev->type == a->rr_event_base + RRNotify) {
         log_event("msg", "randr-notify");
         rebuild_all(a);
         return;

@@ -47,6 +47,6 @@ jobs:
       - name: Smoke test (--dump)
         shell: powershell
         run: |
-          .\SlinkyWallpaper.exe --dump "$env:TEMP\slinky-ci-dump.txt"
-          if ($LASTEXITCODE -ne 0) { throw "dump failed" }
+          $p = Start-Process -FilePath .\SlinkyWallpaper.exe -ArgumentList '--dump', "$env:TEMP\slinky-ci-dump.txt" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "dump failed ($($p.ExitCode))" }
           Get-Content "$env:TEMP\slinky-ci-dump.txt"
